@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Loop</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F1FF;--card:#fff;--ink:#1B1340;--mut:#6c668f;--line:#e2dcf7;--acc:#FF5A4E;--mint:#2EC4A6;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#120D2B;--card:#1D1640;--ink:#F1EEFF;--mut:#A59FCB;--line:#2D2559;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#120D2B;--card:#1D1640;--ink:#F1EEFF;--mut:#A59FCB;--line:#2D2559;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:15px}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#app{max-width:430px;height:100%;margin:0 auto;display:flex;flex-direction:column;background:var(--bg);position:relative;overflow:hidden}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font-weight:800;font-size:26px;letter-spacing:-.5px}
+header button{font-size:20px}
+main{flex:1;min-height:0;overflow-y:auto}
+nav{display:flex;justify-content:space-around;align-items:center;padding:8px 4px;background:var(--card);border-top:1px solid var(--line)}
+nav button{font-size:22px;padding:6px 14px;border-radius:14px;opacity:.55;position:relative}
+nav button.on{opacity:1;background:var(--bg)}
+nav .plus{background:var(--acc);color:#fff;opacity:1;font-weight:800;border-radius:16px;padding:6px 16px}
+.badge{position:absolute;top:0;right:6px;background:var(--acc);color:#fff;font-size:10px;border-radius:9px;padding:1px 5px;font-weight:600}
+.av{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;flex:none}
+.st{display:flex;gap:14px;padding:4px 16px 14px;overflow-x:auto}
+.s{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--mut)}
+.ring{padding:3px;border-radius:50%;background:conic-gradient(var(--acc),#F7B731,var(--mint),var(--acc))}
+.ring .av{border:3px solid var(--bg)}
+.post{background:var(--card);margin:0 0 14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ph{display:flex;align-items:center;gap:10px;padding:10px 14px;font-weight:600}
+.media{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:110px;user-select:none;position:relative}
+.act{display:flex;gap:16px;padding:10px 14px 4px;font-size:24px}
+.act .r{margin-left:auto}
+.liked{color:var(--acc)}
+.pb{padding:0 14px 12px;line-height:1.4}
+.pb p{margin:2px 0}.mut{color:var(--mut)}
+.ci{width:100%;border:0;border-top:1px solid var(--line);background:transparent;padding:11px 14px}
+.reels{height:100%;overflow-y:auto;scroll-snap-type:y mandatory}
+.reel{height:100%;scroll-snap-align:start;position:relative;display:flex;align-items:center;justify-content:center;font-size:150px;color:#fff}
+.reel .cap{position:absolute;left:16px;bottom:18px;right:84px;font-size:15px;text-shadow:0 1px 6px #0008}
+.reel .side{position:absolute;right:12px;bottom:24px;display:flex;flex-direction:column;gap:18px;align-items:center;font-size:28px;text-shadow:0 1px 6px #0008}
+.reel .side small{display:block;font-size:12px;text-align:center}
+.reel .side .liked{color:#fff;filter:drop-shadow(0 0 6px var(--acc))}
+.row{display:flex;align-items:center;gap:12px;padding:12px 16px;width:100%;text-align:left;border-bottom:1px solid var(--line)}
+.row b{display:block}.row span.mut{font-size:13px}
+.th{display:flex;flex-direction:column;height:100%}
+.th .top{display:flex;align-items:center;gap:10px;padding:8px 16px;border-bottom:1px solid var(--line);font-weight:600}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.b{max-width:75%;padding:9px 13px;border-radius:18px;background:var(--card);align-self:flex-start;line-height:1.35}
+.b.me{align-self:flex-end;background:var(--acc);color:#fff}
+.mi{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line)}
+.mi input{flex:1;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:9px 14px}
+.mi button{font-weight:800;color:var(--acc)}
+.pf{padding:16px;display:flex;gap:20px;align-items:center}
+.stats{display:flex;gap:18px;text-align:center}.stats b{display:block;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.grid div{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:44px}
+.btn{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-weight:600}
+.sheet{position:absolute;inset:0;background:#0008;display:flex;align-items:flex-end;z-index:5}
+.sheet>div{background:var(--card);width:100%;border-radius:22px 22px 0 0;padding:18px;display:flex;flex-direction:column;gap:12px}
+.sheet textarea{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px;min-height:70px;resize:none}
+.pick{display:flex;gap:8px;flex-wrap:wrap}
+.pick button{width:46px;height:46px;border-radius:12px;font-size:24px;border:3px solid transparent}
+.pick .sel{border-color:var(--ink)}
+.go{background:var(--acc);color:#fff;font-weight:800;border-radius:14px;padding:12px}
+#toast{position:absolute;left:50%;top:70px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:20px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+#toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<div id="app">
+<header><span id="t">Loop</span><span><button data-a="theme" aria-label="Toggle theme">◐</button></span></header>
+<main id="m"></main>
+<nav>
+<button data-a="nav" data-id="home" aria-label="Home">⌂</button>
+<button data-a="nav" data-id="reels" aria-label="Reels">▶</button>
+<button class="plus" data-a="new" aria-label="New post">+</button>
+<button data-a="nav" data-id="chat" aria-label="Messages">✉<span class="badge" id="bd"></span></button>
+<button data-a="nav" data-id="me" aria-label="Profile">☻</button>
+</nav>
+<div id="toast"></div>
+<div id="sh"></div>
+</div>
+<script>
+const U={me:{n:'you',e:'😎',c:'#FF5A4E'},mia:{n:'mia',e:'🌿',c:'#2EC4A6'},kai:{n:'kai',e:'🏄',c:'#6C5CE7'},zoe:{n:'zoe',e:'🎧',c:'#F7B731'},ravi:{n:'ravi',e:'🍜',c:'#FF7AA2'}};
+const G=['linear-gradient(135deg,#FF5A4E,#F7B731)','linear-gradient(135deg,#6C5CE7,#2EC4A6)','linear-gradient(135deg,#1B1340,#FF7AA2)','linear-gradient(135deg,#2EC4A6,#c9f27a)'];
+const E=['🌅','🍜','🏄','🎧','🌿','🐶','🚲','🎨'];
+let posts=[
+{id:1,u:'mia',g:3,e:'🌿',cap:'Sunrise hike before the city wakes up.',likes:128,liked:false,cm:[['kai','Unreal colors']]},
+{id:2,u:'ravi',g:0,e:'🍜',cap:'Third bowl of ramen this week. No regrets.',likes:84,liked:false,cm:[]},
+{id:3,u:'kai',g:1,e:'🏄',cap:'Dawn patrol. The water was glass.',likes:203,liked:false,cm:[['zoe','Take me next time!']]}];
+let reels=[
+{id:1,u:'zoe',g:2,e:'🎧',cap:'Late night mix, volume up',likes:1204,liked:false},
+{id:2,u:'kai',g:1,e:'🌊',cap:'Barrel season is here',likes:890,liked:false},
+{id:3,u:'ravi',g:0,e:'🥟',cap:'Dumpling fold in 10 seconds',likes:2310,liked:false}];
+let chats={mia:[['them','Are you coming Friday?']],kai:[['them','Check out my new reel!']],zoe:[['them','Sent you a playlist']]};
+let unread={mia:1,kai:1,zoe:1};
+const R=['Haha, nice!','Tell me more 👀','On my way!','Love that','Let’s do it','Ok sending it now'];
+let view='home',open=null,draft={g:0,e:'🌅',cap:''},nid=10;
+const $=s=>document.querySelector(s);
+const av=(u,s=40)=>`<span class="av" style="background:${U[u].c};width:${s}px;height:${s}px;font-size:${s*.5}px">${U[u].e}</span>`;
+function toast(t){const x=$('#toast');x.textContent=t;x.classList.add('on');setTimeout(()=>x.classList.remove('on'),1500)}
+const post=p=>`<article class="post"><div class="ph">${av(p.u,34)}${U[p.u].n}</div>
+<div class="media" style="background:${G[p.g]}" data-a="like" data-id="${p.id}">${p.e}</div>
+<div class="act"><button data-a="like" data-id="${p.id}" class="${p.liked?'liked':''}" aria-label="Like">${p.liked?'♥':'♡'}</button><button data-a="toast" data-id="Comments are below" aria-label="Comment">💬</button><button data-a="toast" data-id="Link copied" aria-label="Share">➤</button><button class="r" data-a="toast" data-id="Saved" aria-label="Save">⚑</button></div>
+<div class="pb"><b>${p.likes} likes</b><p><b>${U[p.u].n}</b> ${p.cap}</p>${p.cm.map(c=>`<p class="mut"><b>${U[c[0]].n}</b> ${c[1]}</p>`).join('')}</div>
+<input class="ci" data-cm="${p.id}" placeholder="Add a comment…" aria-label="Add a comment"></article>`;
+function home(){return `<div class="st">${Object.keys(U).map(k=>`<button class="s" data-a="toast" data-id="Stories last 24 hours"><div class="ring">${av(k,54)}</div>${k=='me'?'your story':U[k].n}</button>`).join('')}</div>`+posts.map(post).join('')}
+function reelsV(){return `<div class="reels">${reels.map(r=>`<div class="reel" style="background:${G[r.g]}">${r.e}
+<div class="cap"><b>${U[r.u].n}</b><br>${r.cap}</div>
+<div class="side"><button data-a="rlike" data-id="${r.id}" class="${r.liked?'liked':''}" aria-label="Like">${r.liked?'♥':'♡'}<small>${r.likes}</small></button><button data-a="toast" data-id="Comments coming soon" aria-label="Comment">💬</button><button data-a="toast" data-id="Link copied" aria-label="Share">➤</button></div></div>`).join('')}</div>`}
+function chatV(){
+ if(!open)return Object.keys(chats).map(k=>{const l=chats[k].at(-1);return `<button class="row" data-a="open" data-id="${k}">${av(k,48)}<div style="flex:1"><b>${U[k].n}</b><span class="mut">${l[0]=='me'?'You: ':''}${l[1]}</span></div>${unread[k]?'<span class="badge" style="position:static">'+unread[k]+'</span>':''}</button>`}).join('');
+ return `<div class="th"><div class="top"><button data-a="back" aria-label="Back">←</button>${av(open,32)}${U[open].n}</div>
+<div class="msgs" id="ms">${chats[open].map(m=>`<div class="b ${m[0]=='me'?'me':''}">${m[1]}</div>`).join('')}</div>
+<div class="mi"><input id="mi" placeholder="Message…" aria-label="Message"><button data-a="send">Send</button></div></div>`}
+function meV(){const mine=posts.filter(p=>p.u=='me');return `<div class="pf">${av('me',80)}<div><b>you</b><div class="stats"><div><b>${mine.length}</b>posts</div><div><b>1.2k</b>followers</div><div><b>180</b>following</div></div></div></div>
+<div style="padding:0 16px 14px"><button class="btn" data-a="toast" data-id="Profile editing coming soon">Edit profile</button></div>
+<div class="grid">${mine.map(p=>`<div style="background:${G[p.g]}">${p.e}</div>`).join('')||'<p class="mut" style="grid-column:1/4;padding:20px">No posts yet. Tap + to share your first one.</p>'}</div>`}
+function sheet(){return `<div class="sheet" data-a="close"><div onclick="event.stopPropagation()"><b style="font-size:18px">New post</b>
+<div class="media" style="background:${G[draft.g]};aspect-ratio:2/1;font-size:64px">${draft.e}</div>
+<div class="pick">${E.map(e=>`<button data-a="emo" data-id="${e}" class="${e==draft.e?'sel':''}" aria-label="Emoji ${e}">${e}</button>`).join('')}</div>
+<div class="pick">${G.map((g,i)=>`<button data-a="grad" data-id="${i}" class="${i==draft.g?'sel':''}" style="background:${g}" aria-label="Color ${i+1}"></button>`).join('')}</div>
+<textarea id="cap" placeholder="Write a caption…">${draft.cap}</textarea><button class="go" data-a="share">Share post</button></div></div>`}
+function render(){
+ const sc=$('.reels')?.scrollTop||0;
+ $('#t').textContent={home:'Loop',reels:'Reels',chat:'Messages',me:'Profile'}[view];
+ const m=$('#m');m.style.overflow=(view=='reels'||(view=='chat'&&open))?'hidden':'auto';
+ m.innerHTML={home,reels:reelsV,chat:chatV,me:meV}[view]();
+ if(view=='reels')$('.reels').scrollTop=sc;
+ if(view=='chat'&&open){const s=$('#ms');s.scrollTop=s.scrollHeight}
+ document.querySelectorAll('nav [data-id]').forEach(b=>b.classList.toggle('on',b.dataset.id==view));
+ const n=Object.values(unread).reduce((a,b)=>a+b,0);$('#bd').textContent=n||'';$('#bd').style.display=n?'':'none';
+ $('#sh').innerHTML=draft.open?sheet():'';
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,id=t.dataset.id;
+ if(a=='toast')return toast(id);
+ if(a=='theme'){const d=document.documentElement;const dark=d.dataset.theme?d.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;d.dataset.theme=dark?'light':'dark';return}
+ if(a=='nav'){view=id;open=null}
+ else if(a=='like'){const p=posts.find(p=>p.id==id);p.liked=!p.liked;p.likes+=p.liked?1:-1}
+ else if(a=='rlike'){const p=reels.find(p=>p.id==id);p.liked=!p.liked;p.likes+=p.liked?1:-1}
+ else if(a=='open'){open=id;unread[id]=0}
+ else if(a=='back')open=null;
+ else if(a=='new')draft={g:0,e:'🌅',cap:'',open:true};
+ else if(a=='close')draft.open=false;
+ else if(a=='emo')draft.e=id;
+ else if(a=='grad')draft.g=+id;
+ else if(a=='share'){posts.unshift({id:nid++,u:'me',g:draft.g,e:draft.e,cap:draft.cap.trim()||'New post',likes:0,liked:false,cm:[]});draft.open=false;view='home';toast('Posted')}
+ else if(a=='send'){const i=$('#mi'),v=i.value.trim();if(!v)return;const w=open;chats[w].push(['me',v]);
+  setTimeout(()=>{chats[w].push(['them',R[Math.random()*R.length|0]]);if(open!=w||view!='chat')unread[w]=(unread[w]||0)+1;render()},1200)}
+ render();
+ if(a=='send')$('#mi').focus();
+});
+document.addEventListener('keydown',e=>{
+ if(e.key!='Enter')return;
+ if(e.target.id=='mi')document.querySelector('[data-a=send]').click();
+ else if(e.target.dataset.cm){const v=e.target.value.trim();if(!v)return;posts.find(p=>p.id==e.target.dataset.cm).cm.push(['me',v]);render()}
+});
+document.addEventListener('input',e=>{if(e.target.id=='cap')draft.cap=e.target.value});
+render();
+</script></body></html>
